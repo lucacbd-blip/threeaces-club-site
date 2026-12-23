@@ -249,6 +249,10 @@
   .fd .steps span{ font-size:18px; }
   .fd .steps b{ font-size:28px; }
   @media (max-width:900px){ .fd .inner{ grid-template-columns:1fr; } .fd .bignum div b{ font-size:54px; } .fd .bignum .fd-total b{ font-size:62px; } }
+  @media (min-width:901px){ .fd .inner{ align-items:start; } }
+  .fd-next{ margin-top:22px; padding:18px 22px; border:2px solid var(--gold); border-radius:10px; background:rgba(0,0,0,.35); }
+  .fd-next b{ display:block; font-family:var(--display); font-weight:400; font-size:34px; letter-spacing:.05em; color:var(--gold); line-height:1.05; }
+  .fd-next span{ display:block; margin-top:8px; font-size:17px; line-height:1.5; color:#d9d4ca; }
   #donateBtn,#donateNote{ display:none; }  /* 2026 GoFundMe closed Dec 13 */
   .bignum div span{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
   .gal.fdgal{ --row:170; columns:auto; display:flex; flex-wrap:wrap; gap:8px; }
@@ -560,6 +564,7 @@
           <span class="muted" id="donateNote" style="font-size:13px;">Thank you to everyone who gave in 2026</span>
           <span class="fd-thanks"><b>Thank you to all who donated</b></span>
         </div>
+        <div class="fd-next"><b>2027 Food Drive</b><span>Launching in the third week of November 2027. Stay tuned here and on Instagram @three_aces_italian for the GoFundMe link.</span></div>
       </div>
       <div data-reveal><div class="gal fdgal" id="fdGrid"></div><div style="margin-top:14px;display:flex;justify-content:center;"><button class="btn btn-sm" id="fdMore" type="button" hidden>Show all photos</button></div><p class="note" style="text-align:left;margin-top:10px">Tap any photo to see it bigger, then use the arrows to flip through.</p></div>
     </div>
@@ -1392,7 +1397,7 @@
     var notPicnic={29:1,39:1,40:1,42:1,45:1,46:1,85:1,91:1};
     for(var i=0;i<120;i++){ if(notPicnic[i]) continue; pic.push(['img/gal/pic'+pad(i)+'.jpg','img/gal/pic'+pad(i)+'t.jpg']); }
     makeGallery('galGrid','galMore',pic,21,'Three Aces picnic');
-    var fd=[]; for(var k=0;k<8;k++) fd.push(['img/fdg/fd26_0'+k+'.jpg','img/fdg/fd26_0'+k+'t.jpg']); for(var j=0;j<10;j++) fd.push(['img/fdg/fd'+pad(j)+'.jpg','img/fdg/fd'+pad(j)+'t.jpg']);
+    var fd=[],n26=[],old=[]; for(var k=0;k<8;k++) n26.push(['img/fdg/fd26_0'+k+'.jpg','img/fdg/fd26_0'+k+'t.jpg']); for(var j=0;j<10;j++) old.push(['img/fdg/fd'+pad(j)+'.jpg','img/fdg/fd'+pad(j)+'t.jpg']); for(var m=0;m<20;m++){ var src=(m%2===0)?n26:old; var idx=Math.floor(m/2); if(src[idx]) fd.push(src[idx]); }
     makeGallery('fdGrid','fdMore',fd,6,'Christmas food drive');
   })();
 
